@@ -1,0 +1,49 @@
+{
+  "page": "http://localhost:3000",
+  "port": 3987,
+  "checkEveryMinutes": 60,
+  "lookBackDays": 60,
+  "timeoutSeconds": 30,
+  "retryPausesMs": [1000, 4000],
+  "largestFileMB": 40,
+  "userAgent": "Mozilla/5.0 (compatible; rule-watch)",
+  "officialHosts": ["www.sebi.gov.in", "sebi.gov.in", "www.apmiindia.org", "fiuindia.gov.in", "www.mha.gov.in", "ifsca.gov.in", "www.incometax.gov.in", "egazette.gov.in", "www.cert-in.org.in", "www.ckycindia.in", "nsearchives.nseindia.com", "www.bseindia.com"],
+  "feed": { "name": "SEBI's RSS feed", "url": "https://www.sebi.gov.in/sebirss.xml" },
+  "lists": [
+    { "name": "Circulars", "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0" },
+    { "name": "Master circulars", "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=6&smid=0" },
+    { "name": "Regulations", "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=3&smid=0" },
+    { "name": "Gazette notifications", "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=82&smid=0" },
+    { "name": "Advisories and guidance", "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=96&smid=0" },
+    { "name": "General orders", "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=4&smid=0" },
+    { "name": "Guidelines", "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=5&smid=0" },
+    { "name": "Questions and answers", "url": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doFaq=yes", "files": true },
+    { "name": "Central KYC registry's notices", "url": "https://www.ckycindia.in/ckyc/?r=notification", "files": true }
+  ],
+  "notWatched": ["APMI's circulars (its page needs a login)", "notices of the KYC Registration Agencies", "FIU-IND", "the tax department and the Gazette", "holiday lists of the stock exchanges"],
+  "sort": {
+    "pms": ["portfolio manager", "portfolio management"],
+    "aif": ["alternative investment fund", "alternate investment fund", "aifs", "angel fund"],
+    "everyone": ["registered intermediar", "intermediaries registered", "all intermediaries", "sebi regulated entities", "regulated entities", "association of portfolio managers", "all registered entities", "reporting entit", "central kyc records registry"],
+    "neverRules": [
+      { "path": "/enforcement/informal-guidance/", "what": "SEBI's answer to one firm's question, not a rule.", "read": true },
+      { "path": "/enforcement/", "what": "An order about named people or firms, not a rule for everyone.", "read": false },
+      { "path": "/legal/gazette-notification/", "what": "A gazette notice. SEBI's own rules are in the lists of regulations and circulars.", "read": true },
+      { "path": "/media-and-notifications/", "what": "A press release or notice, not a rule.", "read": true },
+      { "path": "/media/", "what": "A press release or notice, not a rule.", "read": true },
+      { "path": "/reports-and-statistics/", "what": "A report or a draft for comment, not a rule.", "read": true },
+      { "path": "/sebi_data/faqfiles/", "what": "SEBI's questions and answers. They guide, but they are not a rule.", "read": true },
+      { "path": "/filings/", "what": "A filing by a company or fund, not a rule.", "read": false },
+      { "path": "/statistics/", "what": "Statistics, not a rule.", "read": false }
+    ]
+  },
+  "replay": { "name": "KYC circular", "document": "sebi-105839" },
+  "ai": {
+    "name": "Claude Code (opus)",
+    "command": "claude",
+    "args": ["-p", "--safe-mode", "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--model", "opus", "--output-format", "json", "--system-prompt", "{instructions}"],
+    "env": {},
+    "timeoutMinutes": 15,
+    "lettersPerPart": 150000
+  }
+}

@@ -428,6 +428,41 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   border-left-color: var(--orange);
 }
 
+.side-part {
+  margin-top: 18px;
+  padding: 16px 18px 0;
+  border-top: 1.5px solid var(--ink-10);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── The PMS and AIF pages: nothing smaller than 12 pixels ───────────── */
+[data-pages="pms"] .chip { font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; }
+[data-pages="pms"] .small { font-size: 13px; }
+[data-pages="pms"] .side-group { font-size: 12px; letter-spacing: 0.08em; }
+[data-pages="pms"] .side-item { font-size: 12px; letter-spacing: 0.02em; text-transform: none; }
+/* wide content must not push the page sideways */
+[data-pages="pms"] .grid > * { min-width: 0; }
+@media (max-width: 920px) { [data-pages="pms"] .chip { white-space: normal; } }
+[data-pages="pms"] .sidebar .mono-label.dim { font-size: 12px !important; letter-spacing: 0 !important; }
+[data-pages="pms"] main .mono-label { font-family: var(--sans); font-weight: 600; letter-spacing: 0; text-transform: none; }
+[data-pages="pms"] .cta { font-family: var(--sans); font-size: 14px; letter-spacing: 0; text-transform: none; }
+[data-pages="pms"] .cta:disabled { opacity: 0.45; cursor: default; }
+[data-pages="pms"] .page-head { margin-top: 0; }
+.look-head { display: flex; flex-direction: column; gap: 10px; }
+.look-head .stat-number { font-size: 34px; }
+/* on a phone all three cards fit on the first screen */
+@media (max-width: 899px) {
+  .first-look { gap: 10px !important; }
+  .first-look .panel.pad { padding: 12px 16px; gap: 6px !important; }
+  .look-head { flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .look-head .stat-number { font-size: 24px; }
+}
+@media (min-width: 900px) { .first-look { grid-template-columns: 1fr 1fr 1.5fr; } }
+.tool { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; text-align: left; }
+.tool:hover { border-color: var(--ink-40); }
+.tool[aria-pressed="true"] { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+
 .profile-btn {
   display: flex;
   align-items: center;
@@ -511,6 +546,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     box-shadow: 0 20px 60px rgba(20, 20, 23, 0.22);
   }
   .sidebar[data-open="true"] { transform: none; }
+  /* over the page, so nothing may show through, and above the black strip */
+  [data-pages="pms"] .sidebar { background: var(--white); z-index: 57; }
 }
 
 /* focus visibility */

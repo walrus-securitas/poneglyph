@@ -122,6 +122,10 @@ export default function EntryGate() {
         <Hairline />
 
         {/* ── mode selector ───────────────────────────────────────────── */}
+        <div className="row wrap" style={{ marginTop: 34, gap: "10px 18px" }}>
+          <Link href="/compliance-calendar" className="cta">Open PMS and AIF compliance <span className="arrow">→</span></Link>
+          <span className="small dim60">What is late, what is next and what to do. Or see the original broker demo below.</span>
+        </div>
         <div style={{ margin: "34px 0 20px" }}>
           <Eyebrow>Entry paths</Eyebrow>
         </div>

@@ -1,0 +1,803 @@
+{
+ "what": "A real run of the test replay, saved as it was, without one official's name and contact details. The page shows it only as 'Recorded test'.",
+ "recordedAt": "2026-12-25T00:02:52.743Z",
+ "item": {
+  "id": "sebi-105839",
+  "title": "Simplification of client on-boarding and rationalisation of risk management framework at KYC Registration Agencies",
+  "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/simplification-of-client-on-boarding-and-rationalisation-of-risk-management-framework-at-kyc-registration-agencies_105839.html",
+  "date": "2026-11-25",
+  "seenIn": "Test replay",
+  "foundAt": "2026-12-25T00:01:00.904Z",
+  "found": "Test replay",
+  "about": null,
+  "stage": "Drafted",
+  "sorted": {
+   "as": "Relevant",
+   "why": "It is addressed to \"Intermediaries registered with SEBI under Section 12 of the Securities and Exchange Board of India Act, 1992; Recognised Stock Exchanges; Recognised Clearing Corporations; and All Depositories\"."
+  },
+  "number": "HO/38/14/(25)2026-MIRSD-POD3",
+  "file": {
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795605346389.pdf",
+   "name": "sebi-105839-7b85347f.pdf",
+   "sha256": "7b85347fde90705241432049331c9899147b1f75daa403f79663f42d6f70a29d",
+   "textSha256": "e40c20d03b0a09a60492aa424918e9fe98b37f65a533a877aaed4c5ce9d0de6b",
+   "bytes": 428671,
+   "savedAt": "2026-12-25T00:01:02.415Z",
+   "pages": 11,
+   "emptyPages": 0,
+   "state": "Text"
+  },
+  "warnings": [],
+  "problem": null,
+  "draft": {
+   "at": "2026-12-25T00:02:52.743Z",
+   "by": "Claude Code (opus)",
+   "note": "The circular says it starts 30 days from its issue, \"i.e. December 24, 2026\", but 30 days counted from 25 November 2026 is 25 December 2026, so the start dates here use the printed date.",
+   "rejected": []
+  },
+  "proposals": [
+   {
+    "id": "p1",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Collect CKYC ID, DIGIPIN and document expiry date from clients",
+     "duty": "Collect the client's CKYC ID and DIGIPIN, if available, and the expiry date of the officially valid document, where it applies.",
+     "who": "The intermediary that opens the client's account",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.1.1",
+     "quote": "Additionally, the intermediary shall collect the following information: a. Central Know Your Customer Identifier (CKYC ID), if available; b. Digital Postal Index Number (DIGIPIN), if available; c. Expiry date of Officially Valid Document (as applicable)",
+     "more": [],
+     "older": {
+      "title": "Master Circular on Know Your Client (KYC) norms for the securities market",
+      "source": "KYC-MC-2023",
+      "paragraph": "6",
+      "quote": "Part II of the form shall obtain the additional information specific to the area of activity of the intermediary, as considered appropriate by them."
+     },
+     "deadline": {
+      "kind": "ongoing",
+      "note": "Applies whenever the firm collects account opening information from a client."
+     },
+     "deadlineQuote": null,
+     "startsOn": "2026-12-24",
+     "startQuote": "The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.",
+     "oldRule": "Part II of the form asked only for additional information that the intermediary itself considered appropriate for its activity.",
+     "newRule": "The intermediary must also collect the CKYC ID and DIGIPIN, if available, and the document expiry date, where it applies.",
+     "steps": [
+      {
+       "action": "Add the three fields to Part II of the account opening form and to the onboarding system",
+       "role": "Client onboarding",
+       "evidence": "New version of the form and a system test record",
+       "required": false,
+       "daysBefore": 5
+      },
+      {
+       "action": "Tell onboarding staff which fields are needed only if available or applicable",
+       "role": "Compliance officer",
+       "evidence": "Staff instruction with its date",
+       "required": false,
+       "daysBefore": 2
+      },
+      {
+       "action": "Collect the three details from each client",
+       "role": "Client onboarding",
+       "evidence": "Completed account opening form",
+       "required": true,
+       "daysBefore": 0
+      }
+     ],
+     "limit": null
+    },
+    "check": [],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p2",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Upload a new client's KYC and Part II details to the KRA",
+     "duty": "Upload a new client's KYC information to the KRA within 3 working days of completing the KYC process.",
+     "who": "The intermediary that did the client's initial KYC",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.1.2",
+     "quote": "After performing the initial KYC of a new client, the intermediary shall, within three working days from the date of completion of the KYC process, upload the below mentioned information on KRA",
+     "more": [
+      {
+       "says": "The upload covers Part I of the account opening form and listed information from Part II.",
+       "paragraph": "3.1.2",
+       "quote": "a. Part I of AOF (CIP Form in CKYCR template); b. The following information from Part II of AOF:"
+      },
+      {
+       "says": "Upload the client's income range, using the six bands in the circular.",
+       "paragraph": "3.1.2",
+       "quote": "Income range [i) 0 – 5 lakhs ii) 5 – 10 lakhs iii) 10 – 50 lakhs iv) 50 lakhs – 1 crore v) 1 – 2 crores vi) > 2 crores]"
+      },
+      {
+       "says": "Upload the client's FATCA and CRS information.",
+       "paragraph": "3.1.2",
+       "quote": "Foreign Account Tax Compliance Act (FATCA) and Common Reporting Standard (CRS) related information"
+      },
+      {
+       "says": "Upload the politically exposed person status, occupation, CKYC ID and DIGIPIN if available, and the document expiry date where it applies.",
+       "paragraph": "3.1.2",
+       "quote": "Politically Exposed Persons (PEP) status; iv. Occupation; v. CKYC ID, if available; vi. DIGIPIN, if available; vii. Expiry date of OVD (as applicable)"
+      },
+      {
+       "says": "Paragraphs 3.1 to 3.4, 3.6 and 3.7 of the circular also apply to individual clients resident outside India, from FATF compliant countries.",
+       "paragraph": "5",
+       "quote": "the provisions of this circular as specified at paragraphs 3.1 to 3.4, 3.6 and 3.7 shall also be applicable on individual Person Resident Outside India (PROI) clients from FATF compliant countries"
+      }
+     ],
+     "older": {
+      "title": "Master Circular on Know Your Client (KYC) norms for the securities market",
+      "source": "KYC-MC-2023",
+      "paragraph": "84",
+      "quote": "After doing the initial KYC of the new clients, the intermediary shall forthwith upload the KYC information on the system of the KRA within 3 working days from the date of completion of KYC process."
+     },
+     "deadline": {
+      "kind": "after-event",
+      "event": "The KYC process of a new client was completed",
+      "amount": 3,
+      "unit": "working days"
+     },
+     "deadlineQuote": null,
+     "startsOn": "2026-12-24",
+     "startQuote": "The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.",
+     "oldRule": "The intermediary uploaded the KYC information to the KRA within the same 3 working days, but the paragraph did not list any Part II details.",
+     "newRule": "The 3 working days stay, and the upload must now include Part I and the listed Part II details.",
+     "steps": [
+      {
+       "action": "Change the KRA upload file so that it carries the listed Part II details",
+       "role": "Operations",
+       "evidence": "Test upload accepted by the KRA",
+       "required": false,
+       "daysBefore": null
+      },
+      {
+       "action": "Check that Part I and the listed Part II details are complete",
+       "role": "Client onboarding",
+       "evidence": "Completed checklist for the client",
+       "required": false,
+       "daysBefore": 1
+      },
+      {
+       "action": "Upload the information to the KRA",
+       "role": "Operations",
+       "evidence": "KRA upload confirmation with date and time",
+       "required": true,
+       "daysBefore": 0
+      }
+     ],
+     "limit": null
+    },
+    "check": [],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p3",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Update client KYC records when the KRA or CKYCRR sends a change",
+     "duty": "Update your clients' KYC records from the information you receive from the KRA and from the central KYC registry (CKYCRR).",
+     "who": "The intermediary that holds the client's KYC records",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.2.1",
+     "quote": "The intermediary shall update the KYC records of its clients based on the information received from the KRA in terms of Regulation 15(f) of the SEBI KYC Registration Agency (KRA) Regulations, 2011 and from CKYCRR in terms of Rule 9 (1-H) of the PML Rules.",
+     "more": [
+      {
+       "says": "Give clients the option to confirm the update.",
+       "paragraph": "3.2.1",
+       "quote": "The intermediary shall provide option to the clients to confirm the update in their KYC records."
+      },
+      {
+       "says": "You may ask the client for more information, as your due diligence requires.",
+       "paragraph": "3.2.1",
+       "quote": "In this regard, the intermediary may seek additional information from client, as per its due diligence."
+      }
+     ],
+     "older": null,
+     "deadline": {
+      "kind": "ongoing",
+      "note": "Applies each time an update arrives from the KRA or CKYCRR; the circular gives no number of days."
+     },
+     "deadlineQuote": null,
+     "startsOn": "2026-12-24",
+     "startQuote": "The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.",
+     "oldRule": null,
+     "newRule": "The intermediary updates its KYC records from KRA and CKYCRR information and gives clients the option to confirm the update.",
+     "steps": [
+      {
+       "action": "Set up a process to receive and record updates from the KRA and CKYCRR",
+       "role": "Operations",
+       "evidence": "Written procedure and log of updates received",
+       "required": false,
+       "daysBefore": 5
+      },
+      {
+       "action": "Update the client's KYC record",
+       "role": "Operations",
+       "evidence": "Record of the old and new details with the date",
+       "required": true,
+       "daysBefore": null
+      },
+      {
+       "action": "Give the client the option to confirm the update",
+       "role": "Client onboarding",
+       "evidence": "Message to the client and any reply",
+       "required": true,
+       "daysBefore": null
+      },
+      {
+       "action": "Ask the client for more information where due diligence calls for it",
+       "role": "Compliance officer",
+       "evidence": "Request and the client's answer",
+       "required": false,
+       "daysBefore": null
+      }
+     ],
+     "limit": null
+    },
+    "check": [],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p4",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Ask for more information when a KRA record is not validated",
+     "duty": "If a KYC record you fetch from the KRA is not validated, ask the client for the relevant additional information.",
+     "who": "The intermediary that fetches the KYC record",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.7.3",
+     "quote": "For KYC records fetched by an intermediary from the KRA database, that are not validated, the intermediary shall seek additional information from client, as relevant.",
+     "more": [
+      {
+       "says": "The KRA's record will show for each detail whether it is validated.",
+       "paragraph": "3.7.2",
+       "quote": "The KYC record shared by KRA with intermediary shall have each attribute wise tagging for whether it is validated or not."
+      },
+      {
+       "says": "For the address, it is enough for a validated record that the KRA has verified either the current or the permanent address.",
+       "paragraph": "3.7.1",
+       "quote": "The records of clients in respect of which all attributes mentioned at para 96/ 97 (for address, either current address or permanent address) have been verified by KRAs with official databases"
+      },
+      {
+       "says": "Verifying the mobile number is optional if the KRA has tagged it as verified and seeded with Aadhaar.",
+       "paragraph": "3.3.1",
+       "quote": "If the client mobile number is tagged by KRA as seeded with Aadhaar and verified, verification of such mobile number shall be optional for the intermediary accessing the information from the KRA database."
+      }
+     ],
+     "older": {
+      "title": "Master Circular on Know Your Client (KYC) norms for the securities market",
+      "source": "KYC-MC-2023",
+      "paragraph": "100",
+      "quote": "The records of those clients in respect of which all attributes mentioned in para 96/97 above are verified by KRAs with official databases"
+     },
+     "deadline": {
+      "kind": "ongoing",
+      "note": "Applies each time the firm fetches a client's KYC record from the KRA."
+     },
+     "deadlineQuote": null,
+     "startsOn": "2026-12-24",
+     "startQuote": "The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.",
+     "oldRule": "A record counted as validated when the KRA had verified all the listed attributes, and the rule did not say that one of two addresses was enough.",
+     "newRule": "One verified address, current or permanent, is enough for the address part of validation, and the intermediary asks the client for relevant information when a record is not validated.",
+     "steps": [
+      {
+       "action": "Change the onboarding process to read the KRA's tag for each detail",
+       "role": "Client onboarding",
+       "evidence": "Updated procedure and a system test record",
+       "required": false,
+       "daysBefore": 5
+      },
+      {
+       "action": "Decide whether the firm will still verify mobile numbers that the KRA has tagged",
+       "role": "Compliance officer",
+       "evidence": "Written decision with its date",
+       "required": false,
+       "daysBefore": 3
+      },
+      {
+       "action": "Ask the client for the relevant information when the record is not validated",
+       "role": "Client onboarding",
+       "evidence": "Request to the client and the information received",
+       "required": true,
+       "daysBefore": null
+      }
+     ],
+     "limit": null
+    },
+    "check": [],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p5",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Tell the KRA when a client's account is closed",
+     "duty": "Tell the KRA within 5 working days of the date a client's account is closed.",
+     "who": "Intermediaries other than mutual funds",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.4.1.1",
+     "quote": "The intermediaries (other than mutual funds) shall within five working days from the date of account closure by a client inform the KRA.",
+     "more": [],
+     "older": null,
+     "deadline": {
+      "kind": "after-event",
+      "event": "A client's account was closed",
+      "amount": 5,
+      "unit": "working days"
+     },
+     "deadlineQuote": null,
+     "startsOn": "2026-12-24",
+     "startQuote": "The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.",
+     "oldRule": null,
+     "newRule": "The intermediary tells the KRA about each account closure within 5 working days.",
+     "steps": [
+      {
+       "action": "Add a KRA notice to the account closure checklist",
+       "role": "Operations",
+       "evidence": "Updated checklist",
+       "required": false,
+       "daysBefore": null
+      },
+      {
+       "action": "Record the date the account was closed",
+       "role": "Operations",
+       "evidence": "Closure record with the date",
+       "required": false,
+       "daysBefore": 4
+      },
+      {
+       "action": "Tell the KRA that the account is closed",
+       "role": "Operations",
+       "evidence": "Copy of the notice and the KRA's acknowledgement",
+       "required": true,
+       "daysBefore": 0
+      }
+     ],
+     "limit": null
+    },
+    "check": [],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p6",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Tell the KRA about past account closures (one-time task)",
+     "duty": "Tell the KRA or KRAs about past account closures within 3 months of the date of the circular.",
+     "who": "Intermediaries other than mutual funds",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.4.1",
+     "quote": "Further, the intermediary shall within three months from the date of issuance of this circular, inform KRA(s) about account closures for",
+     "more": [],
+     "older": null,
+     "deadline": {
+      "kind": "after-date",
+      "amount": 3,
+      "unit": "months",
+      "countFrom": "2026-11-25"
+     },
+     "deadlineQuote": null,
+     "startsOn": null,
+     "startQuote": null,
+     "oldRule": null,
+     "newRule": "The intermediary reports past account closures to the KRA once, within 3 months of the circular.",
+     "steps": [
+      {
+       "action": "List all closed client accounts whose KYC records are still linked to the firm at a KRA",
+       "role": "Operations",
+       "evidence": "List of closed accounts with closure dates",
+       "required": false,
+       "daysBefore": 25
+      },
+      {
+       "action": "Compare the list with the KRA's records and settle differences",
+       "role": "Operations",
+       "evidence": "Reconciliation sheet",
+       "required": false,
+       "daysBefore": 15
+      },
+      {
+       "action": "Check and approve the final list",
+       "role": "Compliance officer",
+       "evidence": "Approved list with its date",
+       "required": false,
+       "daysBefore": 8
+      },
+      {
+       "action": "Send the closures to the KRA or KRAs",
+       "role": "Operations",
+       "evidence": "Copy of what was sent and the KRA's acknowledgement",
+       "required": true,
+       "daysBefore": 5
+      }
+     ],
+     "limit": null
+    },
+    "check": [
+     "The document names no start date for this duty. We use the date of the document, which is the earlier one."
+    ],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p7",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Tell the KRA when you fetched a KYC record but opened no account",
+     "duty": "If no account is opened within 21 working days of downloading a KYC record, tell the KRA within the next 5 working days.",
+     "who": "The intermediary that downloaded the KYC record",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.4.3.1",
+     "quote": "After download of a KYC record from the KRA, if a client account is not opened within twenty-one working days, the intermediary shall, within five working days’, from the date of end of twenty-one working days, send intimation to KRA.",
+     "more": [],
+     "older": null,
+     "deadline": {
+      "kind": "after-event",
+      "event": "The firm downloaded a client's KYC record from the KRA and did not open an account",
+      "amount": 5,
+      "unit": "working days",
+      "waitWorkingDays": 21
+     },
+     "deadlineQuote": null,
+     "startsOn": "2026-12-24",
+     "startQuote": "The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.",
+     "oldRule": null,
+     "newRule": "The intermediary tells the KRA about a downloaded record when no account follows within 21 working days.",
+     "steps": [
+      {
+       "action": "Log the date of every KYC record downloaded from the KRA",
+       "role": "Client onboarding",
+       "evidence": "Download log with dates",
+       "required": false,
+       "daysBefore": 26
+      },
+      {
+       "action": "Find downloads that have no account after 21 working days",
+       "role": "Operations",
+       "evidence": "Exception list with its date",
+       "required": false,
+       "daysBefore": 5
+      },
+      {
+       "action": "Tell the KRA that no account was opened",
+       "role": "Operations",
+       "evidence": "Copy of the notice and the KRA's acknowledgement",
+       "required": true,
+       "daysBefore": 0
+      }
+     ],
+     "limit": null
+    },
+    "check": [],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p8",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Tell the KRA the status of KYC records already linked to you (one-time task)",
+     "duty": "Tell the KRA the status of the existing KYC records linked to you within 3 months of the date of the circular.",
+     "who": "The intermediary with KYC records linked to it",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.4.3",
+     "quote": "Further, the intermediary shall within three months from the date of issuance of this circular, inform KRA about the status of the existing KYC records linked to it.",
+     "more": [
+      {
+       "says": "Records you fetched without opening an account must be delinked from the KRA system.",
+       "paragraph": "3.4.3",
+       "quote": "When an intermediary fetches a client's KYC records from the KRA but does not establish an account-based relationship with the client, it shall delink such records from the KRA system within the prescribed timeline."
+      }
+     ],
+     "older": null,
+     "deadline": {
+      "kind": "after-date",
+      "amount": 3,
+      "unit": "months",
+      "countFrom": "2026-11-25"
+     },
+     "deadlineQuote": null,
+     "startsOn": null,
+     "startQuote": null,
+     "oldRule": null,
+     "newRule": "The intermediary reports the status of its existing linked KYC records to the KRA once, within 3 months of the circular.",
+     "steps": [
+      {
+       "action": "Get a list of all KYC records linked to the firm at each KRA",
+       "role": "Operations",
+       "evidence": "List from each KRA with its date",
+       "required": false,
+       "daysBefore": 30
+      },
+      {
+       "action": "Mark the records for which the firm never opened an account",
+       "role": "Client onboarding",
+       "evidence": "Marked list compared with the client register",
+       "required": false,
+       "daysBefore": 15
+      },
+      {
+       "action": "Check and approve the status list",
+       "role": "Compliance officer",
+       "evidence": "Approved list with its date",
+       "required": false,
+       "daysBefore": 8
+      },
+      {
+       "action": "Send the status of the records to the KRA",
+       "role": "Operations",
+       "evidence": "Copy of what was sent and the KRA's acknowledgement",
+       "required": true,
+       "daysBefore": 5
+      }
+     ],
+     "limit": null
+    },
+    "check": [
+     "The document names no start date for this duty. We use the date of the document, which is the earlier one."
+    ],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p9",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Verify the Indian address when overseas address proof is not given",
+     "duty": "Overseas address is optional for these clients only if they give proof of their address in India and you verify it.",
+     "who": "The intermediary that does the client's KYC",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.5.1",
+     "quote": "the requirement of overseas address shall be optional, provided the client provides proof of address for residing in India and the same is verified by the intermediary.",
+     "more": [
+      {
+       "says": "This covers OCI card holders and foreign nationals who are resident in India under the Income Tax Act, 2025.",
+       "paragraph": "3.5",
+       "quote": "The requirement of overseas address proof shall be optional for an OCI card holder and foreign national who is “resident” in India in terms of section 6 of the Income Tax Act, 2025."
+      }
+     ],
+     "older": {
+      "title": "Master Circular on Know Your Client (KYC) norms for the securities market",
+      "source": "KYC-MC-2023",
+      "paragraph": "20",
+      "quote": "copy of passport/Persons of Indian Origin (PIO) Card/Overseas Citizenship of India (OCI) Card and overseas address proof is mandatory."
+     },
+     "deadline": {
+      "kind": "ongoing",
+      "note": "Applies whenever the firm does KYC for an OCI card holder or foreign national who is resident in India."
+     },
+     "deadlineQuote": null,
+     "startsOn": "2026-12-24",
+     "startQuote": "The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.",
+     "oldRule": "Overseas address proof was mandatory for non-residents and foreign nationals.",
+     "newRule": "Overseas address proof is optional for OCI card holders and foreign nationals resident in India who give proof of an Indian address that the intermediary verifies.",
+     "steps": [
+      {
+       "action": "Change the KYC document list for these clients",
+       "role": "Compliance officer",
+       "evidence": "Updated document list with its date",
+       "required": false,
+       "daysBefore": 5
+      },
+      {
+       "action": "Check that the client is resident in India under the Income Tax Act, 2025",
+       "role": "Client onboarding",
+       "evidence": "Record of the basis for resident status",
+       "required": false,
+       "daysBefore": null
+      },
+      {
+       "action": "Verify the client's proof of address in India",
+       "role": "Client onboarding",
+       "evidence": "Copy of the address proof and the verification record",
+       "required": true,
+       "daysBefore": null
+      }
+     ],
+     "limit": null
+    },
+    "check": [],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   },
+   {
+    "id": "p10",
+    "rev": 0,
+    "does": "New duty",
+    "old": null,
+    "next": {
+     "title": "Collect and verify documents when a client changes name",
+     "duty": "When a client changes name, collect self-attested copies of the listed documents, verify them with the originals and keep them in your records.",
+     "who": "The intermediary that receives the name change",
+     "firms": [
+      "pms",
+      "aif-1",
+      "aif-2",
+      "aif-3",
+      "aif-angel"
+     ],
+     "paragraph": "3.6.1",
+     "quote": "The intermediary shall collect the self-attested copies of above documents and maintain the same in its records after verifying with the original documents.",
+     "more": [
+      {
+       "says": "Copies of PAN and Aadhaar that show the updated name are enough for an individual client.",
+       "paragraph": "3.6.1",
+       "quote": "An individual client may be allowed to change name by submitting copy of PAN and Aadhaar, with the updated name, to the intermediary."
+      },
+      {
+       "says": "If PAN and Aadhaar do not show the new name, the client must give another document, such as a State Government marriage certificate.",
+       "paragraph": "3.6",
+       "quote": "In case the name change has not been updated in PAN and Aadhaar, the client shall be required to submit to the intermediary, copy of Marriage Certificate issued by the State Government, copy of Passport"
+      },
+      {
+       "says": "For a change for reasons other than marriage, the alternative document is a gazette notification.",
+       "paragraph": "3.6.1",
+       "quote": "In case of change in name on account of reasons other than marriage: Copy of gazette notification indicating such change of name."
+      },
+      {
+       "says": "For a change in the name of a father, mother or spouse, the alternative document is a gazette notification.",
+       "paragraph": "3.6.1",
+       "quote": "In case of change in name of father/ mother/ spouse: Copy of gazette notification indicating such change of name."
+      },
+      {
+       "says": "In Karnataka and Punjab, where no gazette is possible for private individuals, other listed documents are used for changes not due to marriage.",
+       "paragraph": "3.6.1",
+       "quote": "However, in case of state of Karnataka and Punjab, where no official gazette is possible for change in name in case of private individuals, the following additional documents are specified for change in name, for reasons other than marriage"
+      }
+     ],
+     "older": {
+      "title": "Master Circular on Know Your Client (KYC) norms for the securities market",
+      "source": "KYC-MC-2023",
+      "paragraph": "19",
+      "quote": "provided it is supported by a Marriage Certificate issued by the State Government or a gazette notification, indicating such change of name."
+     },
+     "deadline": {
+      "kind": "ongoing",
+      "note": "Applies each time a client asks for a name change; the circular gives no number of days."
+     },
+     "deadlineQuote": null,
+     "startsOn": "2026-12-24",
+     "startQuote": "The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.",
+     "oldRule": "A document in the earlier name was accepted only with a State Government marriage certificate or a gazette notification showing the change.",
+     "newRule": "Copies of PAN and Aadhaar with the updated name are enough, and other listed documents are the alternative.",
+     "steps": [
+      {
+       "action": "Update the name change form and document list, including the list for Karnataka and Punjab",
+       "role": "Compliance officer",
+       "evidence": "New form and document list with their date",
+       "required": false,
+       "daysBefore": 5
+      },
+      {
+       "action": "Collect self-attested copies of the documents",
+       "role": "Client onboarding",
+       "evidence": "Self-attested copies",
+       "required": true,
+       "daysBefore": null
+      },
+      {
+       "action": "Verify the copies with the original documents",
+       "role": "Client onboarding",
+       "evidence": "Verification note with name and date",
+       "required": true,
+       "daysBefore": null
+      },
+      {
+       "action": "Keep the copies in the client's records",
+       "role": "Operations",
+       "evidence": "Client file with the documents",
+       "required": true,
+       "daysBefore": null
+      }
+     ],
+     "limit": null
+    },
+    "check": [],
+    "state": "Waiting",
+    "approvedOn": null,
+    "history": [],
+    "before": []
+   }
+  ],
+  "history": [],
+  "closedFrom": null
+ },
+ "text": "CIRCULAR\r\n\r\nHO/38/14/(25)2026-MIRSD-POD3\r\n\r\nNovember 25, 2026\r\n\r\nTo,\r\n\r\nIntermediaries registered with SEBI under Section 12 of the Securities and Exchange Board of India Act, 1992; Recognised Stock Exchanges; Recognised Clearing Corporations; and All Depositories\r\n\r\nSir/ Madam,\r\n\r\nSubject: Simplification of client on-boarding and rationalisation of risk management framework at KYC Registration Agencies\r\n\r\n1. SEBI vide Master Circular SEBI/HO/MIRSD/SECFATF/P/CIR/2023/169 dated October 12, 2023 (‘KYC Master Circular’), inter-alia, specifies the Know Your Client (KYC) norms to be followed by intermediaries and KYC Registration Agencies (KRAs)1 in the securities market.\r\n\r\n2. A working group was constituted comprising of market participants, Market Infrastructure Institutions (MIIs), KRAs and members of industry associations, with the objective of reviewing the existing risk management framework at KRAs and streamlining the client on-boarding process.\r\n\r\n3. Based on the recommendations of the working group, the suggestions received in the public consultation process and deliberations with KRAs, in order to ease the\r\n\r\n1 KYC Registration Agencies as per SEBI (Know Your Client Registration Agencies) Regulations, 2011;\r\nPage 1 of 11\r\n\r\n\fprocess of on-boarding for clients and intermediaries, it has been decided to make certain modifications in the KYC process, as mentioned below:\r\n3.1. Centralisation of supplementary client information: Some of the supplementary information being submitted by a client in Part – II of the account opening form (AOF), which is common across intermediaries shall now be centralised at KRA level. This will ease out the on-boarding process when the client approaches another intermediary. Additionally, information viz. Central Know Your Customer Identifier (CKYC ID)2 and Digital Postal Index Number (DIGIPIN)3, if available, and the expiry/ validity date of Officially Valid Document (OVD)4, shall also be uploaded by the intermediary in the KRA system. Accordingly, the following changes will be made in the KYC Master Circular:\r\n3.1.1. The paragraph5 6 of the KYC Master Circular, shall be replaced with the following:\r\n“In Part II of the AOF, the intermediary collects information specific to the nature of service being provided to the client. Additionally, the intermediary shall collect the following information: a. Central Know Your Customer Identifier (CKYC ID), if available; b. Digital Postal Index Number (DIGIPIN), if available; c. Expiry date of Officially Valid Document (as applicable)”.\r\n3.1.2. The paragraph 84 of the KYC Master Circular, shall be replaced with the following:\r\n2 The unique number or code assigned to a client by Central KYC Records Registry (CKYCRR); 3 10-character alphanumeric geo-coded addressing system developed by the Department of Posts; 4 OVD as defined under Rule 2(1)(d) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005; 5 paragraph 6 of the Section 1: Know Your Client (KYC) Requirements for the Securities Market\r\nPage 2 of 11\r\n\r\n\f“After performing the initial KYC of a new client, the intermediary shall, within three working days from the date of completion of the KYC process, upload the below mentioned information on KRA: a. Part I of AOF (CIP Form in CKYCR template); b. The following information from Part II of AOF:\r\ni. Income range [i) 0 – 5 lakhs ii) 5 – 10 lakhs iii) 10 – 50 lakhs iv) 50 lakhs – 1 crore v) 1 – 2 crores vi) > 2 crores];\r\nii. Foreign Account Tax Compliance Act (FATCA) and Common Reporting Standard (CRS) related information (as specified in SEBI Circular HO/38/14/(18)2026-MIRSD-POD-2/I/25560/2026 dated November 11, 2026); and\r\niii. Politically Exposed Persons (PEP) status; iv. Occupation; v. CKYC ID, if available; vi. DIGIPIN, if available; vii. Expiry date of OVD (as applicable)”.\r\n3.1.3. A paragraph 104A shall be incorporated in the KYC Master Circular, as given below:\r\n“KRA shall tag the records that it independently verifies and validates including information given under paragraph 84 b.”\r\n3.2. Update of the KYC records: The intermediary shall update the KYC records of clients upon receiving updates from KRA and CKYCRR to avoid duplication of efforts and simplify the client on-boarding process. The intermediary shall provide option to the clients to confirm the update in their KYC records. Accordingly, the following change will be made in the KYC Master Circular:\r\nPage 3 of 11\r\n\r\n\f3.2.1. A paragraph 89A shall be incorporated in the KYC Master Circular, as given below:\r\n“The intermediary shall update the KYC records of its clients based on the information received from the KRA in terms of Regulation 15(f) of the SEBI KYC Registration Agency (KRA) Regulations, 2011 and from CKYCRR in terms of Rule 9 (1-H) of the PML Rules. In this regard, the intermediary may seek additional information from client, as per its due diligence. The intermediary shall provide option to the clients to confirm the update in their KYC records.\r\n3.3. Verification of Aadhaar seeded mobile number: The verification of mobile number shall be optional for the intermediary while on-boarding a client, if the mobile number available in the KRA system is already verified and tagged as seeded with Aadhaar. Accordingly, the following change will be made in the KYC Master Circular:\r\n3.3.1. A paragraph 104B shall be incorporated in the KYC Master Circular, as given below:\r\n“If the client mobile number is tagged by KRA as seeded with Aadhaar and verified, verification of such mobile number shall be optional for the intermediary accessing the information from the KRA database.”\r\n3.4. Intimation of account closure/ non-association with client:\r\n3.4.1. Intimation of account closure/ update by the intermediary (other than Mutual Funds): In order to ensure that client KYC information is being shared with intermediaries only for clients which are having accountbased relationship with it, the intermediary shall be required to inform the KRA, within five working days from the date of account closure of a client. Further, the intermediary shall within three months from the date of issuance of this circular, inform KRA(s) about account closures for\r\nPage 4 of 11\r\n\r\n\fexisting KYC records linked to it. The KRA shall in turn update its records, within two working days from the date of receipt of updated information or modification request from intermediary. Accordingly, the following changes will be made in the KYC Master Circular:\r\n3.4.1.1. A paragraph 89B shall be incorporated in the KYC Master Circular, as given below:\r\n“The intermediaries (other than mutual funds) shall within five working days from the date of account closure by a client inform the KRA.”\r\n3.4.1.2. A paragraph 104C shall be incorporated in the KYC Master Circular, as given below:\r\n“The KRA shall within two working days from the date of receipt of information from the intermediary about modification or closure of account, update/ delink the relevant KYC record”.\r\n3.4.2. Intimation of zero balance folio account by Mutual Funds: Mutual Fund or the Registrar to an Issue and Share Transfer Agent (RTA) appointed by the Mutual Fund, shall notify the KRA within five working days if in any client account there are no transactions nor holding (i.e. zero balance folio accounts) for a period of six months. This will facilitate sharing of client information only to client accounts which are still linked to the Mutual Fund. Further, Mutual Fund or the RTA appointed by it, shall within three months from the date of issuance of this circular, inform KRA about the status of existing KYC records linked to it. Upon receipt of such intimation, the KRA will stop sending KYC information updates to such Mutual Fund or its RTA. Accordingly, the following changes will be made in the KYC Master Circular:\r\nPage 5 of 11\r\n\r\n\f3.4.2.1. A paragraph 89C shall be incorporated in the KYC Master Circular, as given below:\r\n“If a client account across folios has zero balance for a period of six (6) months, then the Mutual Fund or the RTA appointed by it, shall within five working days, from the date of end of six (6) months, notify the KRA about such client.”\r\n3.4.2.2. A paragraph 104D shall be incorporated in the KYC Master Circular, as given below:\r\n“The KRA shall within two working days from the date of receipt of information from Mutual Fund or an RTA appointed by it, that a client account across folios has zero balance for a period of six (6) months, stop sending KYC information updates to such Mutual Fund or its RTA, in terms of Regulation 15(f) of the SEBI KYC Registration Agency (KRA) Regulations, 2011.”\r\n3.4.3. Intimation of non-association by intermediaries: When an intermediary fetches a client's KYC records from the KRA but does not establish an account-based relationship with the client, it shall delink such records from the KRA system within the prescribed timeline. Further, the intermediary shall within three months from the date of issuance of this circular, inform KRA about the status of the existing KYC records linked to it. Upon receipt of such information, the KRA shall delink the record. Accordingly, the following change will be made in the KYC Master Circular:\r\nPage 6 of 11\r\n\r\n\f3.4.3.1. A paragraph 89D shall be incorporated in the KYC Master Circular, as given below:\r\n“After download of a KYC record from the KRA, if a client account is not opened within twenty-one working days, the intermediary shall, within five working days’, from the date of end of twenty-one working days, send intimation to KRA. Upon receipt of such information, KRA shall within two working days, delink the relevant KYC record”.\r\n3.5. Overseas address proof optional for resident Overseas Citizen of India (OCI)6 card holder and foreign national: The requirement of overseas address proof shall be optional for an OCI card holder and foreign national who is “resident” in India in terms of section 6 of the Income Tax Act, 2025. This is subject to such client submitting proof of address for residing in India, to the intermediary. Accordingly, the following change will be made in the KYC Master Circular:\r\n3.5.1. A paragraph 20A shall be incorporated in the KYC Master Circular, as given below:\r\n“For OCI card holder and foreign national who is resident7 in India, the requirement of overseas address shall be optional, provided the client provides proof of address for residing in India and the same is verified by the intermediary.”\r\n3.6. Documents required for change of name of client: In order to ease documentation, a client shall no longer be required to submit proof of name change to an intermediary if he/ she has already got the necessary change affected in PAN and Aadhaar. In case the name change has not been updated in PAN and Aadhaar, the client shall be required to submit to the intermediary, copy of Marriage Certificate issued by the State Government, copy of Passport\r\n6 OCI card holder is defined under section 2 (ee) of the Citizenship Act, 1955, as a person registered as an Overseas Citizen of India Cardholder by the Central Government under section 7A thereof; 7 “Resident” as defined under Section 6 of the Income Tax Act, 2025;\r\nPage 7 of 11\r\n\r\n\fshowing husband’s name or copy of gazette notification indicating such change of name. However, in case of state of Karnataka and Punjab, where no official gazette is possible for change in name in case of private individuals, additional documents shall be collected by intermediary. Accordingly, the following changes will be made:\r\n3.6.1. A paragraph 19A shall be incorporated in the KYC Master Circular, as given below:\r\n“1. An individual client may be allowed to change name by submitting copy of PAN and Aadhaar, with the updated name, to the intermediary. Alternatively, client can submit the following: a. In case of change in name on account of marriage: Copy of marriage\r\ncertificate issued by the State Government or copy of passport showing husband’s name or copy of gazette notification indicating such change of name. b. In case of change in name on account of reasons other than marriage: Copy of gazette notification indicating such change of name. c. In case of change in name of father/ mother/ spouse: Copy of gazette notification indicating such change of name.\r\nHowever, in case of state of Karnataka and Punjab, where no official gazette is possible for change in name in case of private individuals, the following additional documents are specified for change in name, for reasons other than marriage: i. Request letter for change of name; ii. Sworn affidavit executed before the Notary Public/ Magistrate of First\r\nClass/ Executive Magistrate mentioning the reason for change of name and his complete address; iii. Paper publication in one local newspaper and one national newspaper; and iv. KYC in changed name.\r\nPage 8 of 11\r\n\r\n\f2. The intermediary shall collect the self-attested copies of above documents and maintain the same in its records after verifying with the original documents.”\r\n3.6.2. The paragraph 1.9, titled, “Change of Name in the Beneficial Owner (BO) Account”, in Section - 1: Beneficial Owner (BO) accounts, of the Master Circular for Depositories dated December 03, 20248 (as amended from time to time), shall be replaced with the following:\r\n“If there is change in name of an individual Beneficial Owner account, the Depository Participant shall follow the procedure specified in the Master Circular for KYC dated October 12, 2023 (as amended from time to time).”\r\n3.7. Ease on portability of KYC records: In order to ease the process of account opening, if either current address or permanent address of a client has already been source verified, then such KYC record shall be tagged as “validated” in KRA database and shall be portable across intermediaries. Further, to enhance transparency and to facilitate account updates, KRAs shall be required to share KYC attribute-wise wise information about source verification/ validation with the intermediaries. Accordingly, the following change will be made in the KYC Master Circular:\r\n3.7.1. The paragraph 100 of the KYC Master Circular, shall be replaced with the following:\r\n“The records of clients in respect of which all attributes mentioned at para 96/ 97 (for address, either current address or permanent address) have been verified by KRAs with official databases (such as Income Tax Department database on PAN, Aadhaar XML/ Digi locker/ M Aadhaar)\r\n8 Master Circular for Depositories ref. SEBI/HO/MRD/MRD-PoD-1/P/CIR/2024/168;\r\nPage 9 of 11\r\n\r\n\fand PAN-Aadhaar linkage has been verified as referred to in Rule 114AAA of the Income Tax Rules,1962, shall be considered as Validated Records.”\r\n3.7.2. A paragraph 100A shall be incorporated in the KYC Master Circular, as follows:\r\n“The KYC record shared by KRA with intermediary shall have each attribute wise tagging for whether it is validated or not.”\r\n3.7.3. A paragraph 101A shall be incorporated in the KYC Master Circular, as follows:\r\n“For KYC records fetched by an intermediary from the KRA database, that are not validated, the intermediary shall seek additional information from client, as relevant.”\r\n4. All other provisions of the KYC Master Circular shall remain unchanged.\r\n5. It is clarified that the provisions of this circular as specified at paragraphs 3.1 to 3.4, 3.6 and 3.7 shall also be applicable on individual Person Resident Outside India (PROI) clients from FATF compliant countries9.\r\n6. The provisions of this circular shall come into force, thirty (30) days from the date of issue of this circular i.e. December 24, 2026, unless specified otherwise.\r\n7. Further, KRAs shall, within thirty (30) days from the date of issue of this circular, issue a Standard Operating Procedure (SOP) for implementing the provisions herein.\r\n9 Circular HO/38/30/12(3)2026-MIRSD-POD2/I/25175/2026 dated November 04, 2026;\r\nPage 10 of 11\r\n\r\n\f8. This circular is issued in exercise of powers conferred under Section 11(1) of the Securities and Exchange Board of India Act, 1992 and Regulation 17 of the SEBI {KYC (Know Your Client) Registration Agency} Regulations, 2011, to protect the interests of investors in securities and to promote the development of, and to regulate the securities markets.\r\n9. This circular is available on the SEBI website at www.sebi.gov.in under the category, ‘Legal → Circulars’. Yours faithfully, [name and contact details removed]\r\nPage 11 of 11\r\n\r\n\f"
+}

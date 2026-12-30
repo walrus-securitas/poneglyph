@@ -11,13 +11,15 @@ import {
   INSPECTOR_ITEM,
   INSPECTOR_HOME,
   BROKER_HOME,
+  PMS_GROUP,
+  PMS_HOME,
   ENTRY_GATE,
   findCrumb,
   type NavGroup,
 } from "@/lib/nav";
 import { tenant } from "@/data/tenant";
 
-const GROUP_ORDER: NavGroup[] = ["Inspection", "Oversight", "Compliance", "Engine"];
+const GROUP_ORDER: NavGroup[] = ["Inspection", PMS_GROUP, "Oversight", "Compliance", "Engine"];
 
 const INSPECTOR_PROFILE = {
   name: "R. Menon",
@@ -27,7 +29,10 @@ const INSPECTOR_PROFILE = {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { persona, setPersona } = usePersona();
-  const pathname = usePathname();
+  /* next.config.ts sets trailingSlash, so drop the ending slash before comparing */
+  const pathname = usePathname().replace(/\/+$/, "") || "/";
+  /* the PMS pages have their own sample firm and their own dates */
+  const isPmsPage = NAV_ITEMS.some((i) => i.href === pathname && i.group === PMS_GROUP);
   const router = useRouter();
   const toast = useSandboxToast();
 
@@ -75,8 +80,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       }}
     >
       <span style={{ width: 18, height: 8, borderRadius: 2, background: "var(--orange)", flex: "none" }} />
-      <span className="mono-label" style={{ fontSize: 10, letterSpacing: "0.12em" }}>
-        Sandbox environment — realistic simulated data · everything is explorable, nothing is actionable
+      <span className="mono-label" style={isPmsPage ? { fontSize: 12, letterSpacing: "0.02em", textTransform: "none" } : { fontSize: 10, letterSpacing: "0.12em" }}>
+        {isPmsPage
+          ? `${process.env.NEXT_PUBLIC_DEMO ? "Demo: sample firm and sample records." : "Sample firm."} Rules and dates are from official documents.`
+          : "Sandbox environment — realistic simulated data · everything is explorable, nothing is actionable"}
       </span>
     </div>
   );
@@ -130,12 +137,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* ── sandbox strip ── */}
       {sandboxStrip}
 
-      <div className="app-row">
+      <div className="app-row" data-pages={isPmsPage ? "pms" : undefined}>
         {/* ── sidebar ── */}
         <aside className="sidebar" data-open={sideOpen}>
           {/* brand */}
           <Link
-            href={persona === "inspector" ? INSPECTOR_HOME : BROKER_HOME}
+            href={isPmsPage ? PMS_HOME : persona === "inspector" ? INSPECTOR_HOME : BROKER_HOME}
             className="row"
             style={{ gap: 11, padding: "16px 16px 14px", borderBottom: "1.5px solid var(--ink-10)" }}
           >
@@ -158,12 +165,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           {/* tenant */}
           <div style={{ padding: "12px 14px 0" }}>
             <div className="panel" style={{ padding: "9px 12px" }}>
-              <div className="mono-label" style={{ fontSize: 9.5, lineHeight: 1.6 }}>
-                {tenant.name}
+              <div className="mono-label" style={{ fontSize: isPmsPage ? 12 : 9.5, lineHeight: 1.6 }}>
+                {isPmsPage ? "Sample firm" : tenant.name}
               </div>
-              <div className="mono-label dim" style={{ fontSize: 8.5, marginTop: 2 }}>
-                {tenant.sebiRegNo} · {tenant.exchanges.join(" + ")}
-              </div>
+              {isPmsPage ? null : (
+                <div className="mono-label dim" style={{ fontSize: 8.5, marginTop: 2 }}>
+                  {tenant.sebiRegNo} · {tenant.exchanges.join(" + ")}
+                </div>
+              )}
               {persona === "inspector" ? (
                 <div className="chip" data-tone="live" style={{ marginTop: 8, fontSize: 8.5 }}>
                   <span className="dot" data-pulse /> Under inspection
@@ -174,8 +183,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           {/* nav */}
           <nav style={{ paddingBottom: 12 }}>
-            {groups.map((g) => (
+            {groups.map((g, n) => (
               <div key={g}>
+                {/* the original pages are about another firm, so they stand apart */}
+                {n > 0 && groups[n - 1] === PMS_GROUP ? <div className="side-part">Original broker demo</div> : null}
                 <div className="side-group">{g}</div>
                 {items
                   .filter((i) => i.group === g)
@@ -188,8 +199,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          {/* profile + dropdown */}
-          <div ref={menuRef} style={{ marginTop: "auto", position: "relative" }}>
+          {/* profile + dropdown: people of the broker demo, so not on the PMS pages */}
+          <div ref={menuRef} hidden={isPmsPage} style={{ marginTop: "auto", position: "relative" }}>
             {menuOpen ? (
               <div className="menu-pop">
                 <div className="side-group" style={{ padding: "12px 14px 6px" }}>
@@ -293,7 +304,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   type="button"
                   className="chip slug-chip"
                   data-tone="info"
-                  style={{ fontSize: 9.5 }}
+                  style={{ fontSize: 9.5, display: isPmsPage ? "none" : undefined }}
                   title="Copy route"
                   onClick={copyRoute}
                 >
@@ -306,9 +317,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <span className="dot" data-pulse /> Read-only
                   </span>
                 ) : null}
-                <span className="mono-label dim" style={{ fontSize: 10 }}>
-                  sim-today {tenant.simToday}
-                </span>
+                {isPmsPage ? null : (
+                  <span className="mono-label dim" style={{ fontSize: 10 }}>
+                    sim-today {tenant.simToday}
+                  </span>
+                )}
               </div>
             </div>
           </header>

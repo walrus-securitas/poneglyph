@@ -1,0 +1,55 @@
+/* Compliance Brief. On screen it uses the app's design. On paper it drops the
+   menus and shrinks to one or two A4 pages. */
+.brief { font-size: 14px; line-height: 1.55; }
+.brief ul, .brief ol { list-style: none; padding: 0; margin: 0; }
+.brief-top { display: grid; gap: 4px; margin: -14px 0 28px; }
+.brief-part { margin-bottom: 36px; }
+.brief-part h2 { font-size: 25px; margin-bottom: 8px; }
+.brief-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 18px; padding: 10px 0; border-top: 1px solid var(--ink-10); }
+.brief-date b { display: block; font-weight: 600; }
+.brief .brief-row ol { list-style: decimal; padding-left: 20px; margin: 4px 0; }
+.brief .brief-sources { list-style: decimal; padding-left: 28px; }
+.brief-refs { font-size: 12.5px; opacity: 0.75; overflow-wrap: anywhere; }
+.brief-row div > .brief-refs { display: block; }
+.brief-sources li { overflow-wrap: anywhere; }
+
+@media (max-width: 620px) {
+  .brief-row { grid-template-columns: minmax(0, 1fr); }
+  .brief-date b { display: inline; }
+}
+
+@media print {
+  @page { size: A4; margin: 8mm 9mm; }
+  body:has(.brief) .sidebar,
+  body:has(.brief) div:has(+ .app-row),
+  body:has(.brief) .content-col > header,
+  .brief .brief-screen { display: none !important; }
+  body:has(.brief), body:has(.brief) * { background: none; color: #000; -webkit-text-fill-color: #000; box-shadow: none; animation: none; }
+  body:has(.brief) .shell { padding: 0; margin: 0; max-width: none; min-height: 0; }
+  .brief { font: 7.6pt/1.19 Arial, Helvetica, sans-serif; }
+  .brief-many { font-size: 7pt; }
+  .brief-part { margin-bottom: 3pt; }
+  .brief-part h2 { font-size: 11pt; margin: 0 0 1pt; break-after: avoid; }
+  .brief-rows { columns: 2; column-gap: 10pt; }
+  .brief-wide { columns: 1; }
+  .brief-row { display: block; padding: 1pt 0; break-inside: avoid; }
+  .brief-row > div, .brief-date b { display: inline; }
+  .brief-date { font-weight: 600; }
+  .brief-date::after { content: ": "; }
+  .brief-date b::before { content: "("; }
+  .brief-date b::after { content: ")"; }
+  .brief-row div > .brief-refs { display: inline; }
+  .brief-refs { font-size: 0.88em; opacity: 1; }
+  .brief .brief-row ol { padding: 0; margin: 0; display: inline; counter-reset: step; }
+  .brief .brief-row ol li { display: inline; counter-increment: step; }
+  .brief .brief-row ol li::before { content: " " counter(step) ". "; font-weight: 600; }
+  .brief .brief-row ol li:only-child::before { content: none; }
+  .brief-sources { columns: 2; column-gap: 14pt; font-size: 6.6pt; line-height: 1.12; }
+  .brief .page-head { flex-flow: row wrap; align-items: baseline; gap: 0 10pt; margin: 0 0 2pt; }
+  .brief .page-head > :first-child { order: 1; margin: 0; padding: 0; font-size: 8pt; }
+  .brief h1 { font-size: 15pt; line-height: 1.1; margin: 0; }
+  .brief-top { margin: 0 0 3pt; display: block; }
+  .brief-top p { display: inline; }
+  .brief-top p::after { content: " "; }
+  .brief .brief-sources { padding-left: 14pt; }
+}

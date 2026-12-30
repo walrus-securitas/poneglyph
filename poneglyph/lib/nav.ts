@@ -1,4 +1,4 @@
-export type NavGroup = "Oversight" | "Compliance" | "Engine" | "Inspection";
+export type NavGroup = "PMS and AIF" | "Oversight" | "Compliance" | "Engine" | "Inspection";
 
 export interface NavItem {
   href: string;
@@ -14,7 +14,16 @@ export const ENTRY_GATE = "/";
 /** Where the broker persona lands once past the gate. */
 export const BROKER_HOME = "/dashboard";
 
+/** The PMS and AIF pages. They have their own sample firm and real rules. */
+export const PMS_GROUP: NavGroup = "PMS and AIF";
+export const PMS_HOME = "/compliance-calendar";
+
 export const NAV_ITEMS: NavItem[] = [
+  { href: PMS_HOME, label: "Compliance Calendar", group: PMS_GROUP, inspector: false },
+  { href: "/compliance-brief", label: "Compliance Brief", group: PMS_GROUP, inspector: false },
+  { href: "/new-rules", label: "New Rules", group: PMS_GROUP, inspector: false },
+  { href: "/rule-lab", label: "Rule Lab", group: PMS_GROUP, inspector: false },
+  { href: "/documents-covered", label: "Documents Covered", group: PMS_GROUP, inspector: false },
   { href: BROKER_HOME, label: "Dashboard", group: "Oversight", inspector: false },
   { href: "/onboarding", label: "Entity Onboarding", group: "Oversight", inspector: false },
   { href: "/watchtower", label: "Watchtower · Scraper", group: "Oversight", inspector: false },
@@ -43,7 +52,8 @@ export function findCrumb(pathname: string): { group: string; label: string } {
   if (pathname === INSPECTOR_HOME) return { group: "Inspection", label: "Session" };
   const item = NAV_ITEMS.find((t) => t.href === pathname);
   if (item) return { group: item.group, label: item.label };
-  /* unknown route — fall back to the first nav destination rather than
+  /* unknown route — fall back to the broker home rather than
      assuming anything about what lives at "/" */
-  return { group: NAV_ITEMS[0].group, label: NAV_ITEMS[0].label };
+  const home = NAV_ITEMS.find((t) => t.href === BROKER_HOME)!;
+  return { group: home.group, label: home.label };
 }
